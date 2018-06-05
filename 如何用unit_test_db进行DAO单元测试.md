@@ -158,5 +158,5 @@ public class KeyValueConfigInfoDAOImplTest extends BaseRegionDbDAOTestCase {
 
 
 喜欢用哪种，你决定！
-对比：使用Unitils测试DAO层（http://stamen.iteye.com/blog/1484589）
+对比：[使用Unitils测试DAO层](http://stamen.iteye.com/blog/1484589)
 
