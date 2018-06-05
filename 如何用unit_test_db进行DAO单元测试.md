@@ -1,7 +1,7 @@
 ### 说在前面
 俗话说：没有单元测试的代码是耍流氓。写单元测试是每个程序员的必备节操。<br>
 简单的单元测试，junit，testng；复杂点的单元测试，推荐用jmockit；而DAO的单元测试，则是五花八门，或者嫌其复杂，很多都不去实现。<br>
-这里介绍下unit-test-db，它是从内部一个项目剥离出来的，并结合现有实现做了大量优化，纯粹做DAO的单元测试，这里总共有两种实现方法，都可以独立使用，建议方法一。
+这里介绍下unit-test-db，它是从内部一个项目剥离出来的，并结合现有实现做了大量优化，纯粹做DAO的单元测试，下面介绍如何使用。
 
 ### 配置方法：
 * unitils.properties(文件名不能修改）：数据库表只需要建空表即可
@@ -64,7 +64,7 @@ public abstract class BaseRegionDbDAOTestCase extends UnitilsJUnit4 implements I
 ```
 
 
-### 方法1:详见项目的测试用例
+### 详见项目的测试用例
 
 ```java
 public class KeyValueConfigInfoDAOImplTest extends BaseRegionDbDAOTestCase {
@@ -104,40 +104,14 @@ public class KeyValueConfigInfoDAOImplTest extends BaseRegionDbDAOTestCase {
 }    
 ```
 
-### 方法2：这里还需要同目录下的wiki支持，详见测试用例
 
-``` java
-public class KeyValueConfigInfoDAOImplTest extends BaseRegionDbDAOTestCase {
-
-    @SpringBeanByName
-    private KeyValueConfigInfoDAO keyValueConfigInfoDAO;
-
-    @Test
-    @DbFit(when = "KeyValueConfigInfoDAOImplTest.testInsert.when.wiki", then = "KeyValueConfigInfoDAOImplTest.testInsert.then.wiki")
-    public void testInsert() {
-        KeyValueConfigInfoDO keyValueConfigInfoDO = new KeyValueConfigInfoDO();
-        keyValueConfigInfoDO.setConfigKey("best");
-        keyValueConfigInfoDO.setConfigValue("messi");
-        keyValueConfigInfoDAO.insert(keyValueConfigInfoDO);
-    }
-
-    @Test
-    @DbFit(when = "KeyValueConfigInfoDAOImplTest.testUpdate.when.wiki", then = "KeyValueConfigInfoDAOImplTest.testUpdate.then.wiki")
-    public void testUpdate() {
-        KeyValueConfigInfoDO keyValueConfigInfoDO = new KeyValueConfigInfoDO();
-        keyValueConfigInfoDO.setConfigKey("best");
-        keyValueConfigInfoDO.setConfigValue("messi");
-        keyValueConfigInfoDAO.update(keyValueConfigInfoDO);
-    }
-}
-```
 
 ### maven引入
-* 方法1：
+
 
 ```xml
             <dependency>
-                <groupId>com.aliyun.shared</groupId>
+                <groupId>com.aliyun</groupId>
                 <artifactId>unit-test-db-datamap</artifactId>
                 <version>1.0.1</version>
                 <scope>test</scope>
@@ -145,18 +119,6 @@ public class KeyValueConfigInfoDAOImplTest extends BaseRegionDbDAOTestCase {
 ```
 * 方法2：
 
-```xml
-		<dependency>
-			<groupId>com.aliyun.shared</groupId>
-			<artifactId>unit-test-db-wiki</artifactId>
-			<version>1.0.1</version>
-			<scope>test</scope>
-		</dependency>
-                <!--fitness包处理比较早，已经找不到原始包了，需要手工install -->
-                <!--mvn install:install-file -DgroupId=com.alibaba.external -DartifactId=test.fitnesse -Dversion=20100211 -Dpackaging=jar -Dfile=./fitnesse-20100211.jar -->
-```
 
-
-喜欢用哪种，你决定！
 对比：[使用Unitils测试DAO层](http://stamen.iteye.com/blog/1484589)
 
