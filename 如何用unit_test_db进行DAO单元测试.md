@@ -111,9 +111,9 @@ public class KeyValueConfigInfoDAOImplTest extends BaseRegionDbDAOTestCase {
 
 ```xml
             <dependency>
-                <groupId>com.aliyun</groupId>
+                <groupId>com.aliyun.test</groupId>
                 <artifactId>unit-test-db-datamap</artifactId>
-                <version>1.0.1</version>
+                <version>1.0.2</version>
                 <scope>test</scope>
             </dependency>
 ```
